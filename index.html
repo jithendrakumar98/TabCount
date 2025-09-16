@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Switch Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #count {
+      font-size: 2em;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tab Switch Counter</h1>
+  <p>This page will count how many times you switch tabs.</p>
+  <p>Tab switches: <span id="count">0</span></p>
+
+  <script>
+    let tabSwitchCount = 0;
+    const countDisplay = document.getElementById('count');
+
+    document.addEventListener('visibilitychange', () => {
+      // Only increment when user returns to the tab
+      if (document.visibilityState === 'visible') {
+        tabSwitchCount++;
+        countDisplay.textContent = tabSwitchCount;
+      }
+    });
+  </script>
+</body>
+</html>
